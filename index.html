@@ -1,0 +1,128 @@
+<!--
+PROJECT: To-Do List App Layout
+
+STRUCTURE GOAL:
+- Simple and readable HTML
+- Clear sections
+- Easy to style and modify
+
+LAYOUT:
+- Full page background
+- Centered app container
+- Title at the top
+- Input + add button
+- Task stats row
+- Task list below
+
+RULES:
+- No inline styles
+- No unnecessary divs
+- Clean class names
+- Easy to understand at a glance
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main container centers everything -->
+    <div class="container">
+        <div class="todo-card">
+            
+            <!-- Title section with dark mode toggle -->
+            <header class="header">
+                <h1 class="title">
+                    <span class="emoji">✓</span>
+                    My To-Do List
+                </h1>
+                <button id="darkModeToggle" class="dark-mode-toggle" title="Toggle Dark Mode">
+                    <span class="icon">🌙</span>
+                </button>
+            </header>
+            
+            <!-- Input area for adding tasks -->
+            <div class="input-section">
+                <input 
+                    type="text" 
+                    id="taskInput" 
+                    placeholder="What needs to be done? (Press Enter)" 
+                    autocomplete="off"
+                >
+                <div class="input-controls">
+                    <select id="prioritySelect" class="priority-select">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <select id="categorySelect" class="category-select">
+                        <option value="work">💼 Work</option>
+                        <option value="study">📚 Study</option>
+                        <option value="personal">🏠 Personal</option>
+                    </select>
+                    <input type="date" id="dueDateInput" class="due-date-input" />
+                    <button id="addBtn" class="add-btn">+</button>
+                </div>
+            </div>
+
+            <!-- Search bar -->
+            <div class="search-section">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="🔍 Search tasks..." 
+                    autocomplete="off"
+                >
+                <select id="categoryFilter" class="category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="work">💼 Work</option>
+                    <option value="study">📚 Study</option>
+                    <option value="personal">🏠 Personal</option>
+                </select>
+            </div>
+
+            <!-- Filter tabs -->
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <!-- Progress indicator -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-text" id="progressText">0% Complete</div>
+
+            <!-- Task statistics -->
+            <div class="stats">
+                <span id="totalTasks">0 tasks</span>
+                <span id="completedTasks">0 completed</span>
+            </div>
+
+            <!-- Task list -->
+            <ul id="taskList" class="task-list"></ul>
+
+            <!-- Empty state message -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">📝</div>
+                <h3>No tasks yet</h3>
+                <p>Add one to get started and stay organized!</p>
+            </div>
+
+            <!-- Bulk actions -->
+            <div class="actions">
+                <button id="markAllComplete" class="bulk-btn">✓ Mark All Complete</button>
+                <button id="clearCompleted" class="clear-btn">🗑️ Clear Completed</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
